@@ -1,0 +1,96 @@
+<config>
+	<camera w="640" h="480" fps="20" area="false" id="0"/>
+	<calibration w="1" h="1" x="0" y="0" />
+	<!--
+		w=1920 h=1080
+		CAMERA
+		w=resolucion de ancho a solicitar a la camara
+		h=resolucion de alto a solicitar a la camara
+		fps=velocidad de frames a solicitar a la camara
+		area=true/false : en caso de no poder toda la combinacion de tamaño y velocidad
+		     true=mantener tamaño, aunque reduzca la velocidad
+			 false=mantener velocidad, aunque reduzca el tamaño
+			 Segun la camara, puede hacer "lo que quiera".
+			 (suelen quedarse en la conf. maxima que pueda)
+		id=numero de camara a usar (por defecto=0)
+		CALIBRATION
+			w,h = escalado de coordenadas (de d-imager a visible) para ajustar lente de camaras
+			x,y = ofset de coordenadas (de d-imager a visible) para ajustar centro de vista
+	-->
+	<server url="localhost" port="6789" sendImage="true" />
+	<!--
+		SERVER
+		    Este nodo es opcional, solo para ser usado en sustitucion de D-Imager.
+			url=direccion ip o nombre del servidor de busqueda de caras
+			port=puerto al que conectar
+			sendImage=true, envio la imagen de mi camara para que sea analizada
+			         =false, solo pido resultados de analisis (ser server debe usar su propia camara)
+	-->
+	
+	<metodo max="5" siluetas="true" x="100" y="-60" tiempo="2" cam_alt="114" cam_tilt="0" />
+	<!-- 
+		METODO
+			max=numero maximo de individuos a detectar simultaneamente
+			siluetas=true=se ajusta a la silueta / false=se ajusta a la cabeza detectada (mas lento)
+			tiempo=numero de segundos sin detectar al individuo para eliminar la frase
+			x,y = desplazamiento de la frase, respecto al punto de detección
+			cam_alt=en cm, altura respecto al suelo
+			cam_tilt=en grados, 0=horizontal, 90=mirando al suelo
+	-->
+	
+	<suavizado dist="5" value="80" />
+	<!--
+		SUAVIZADO
+			dist=numero de pixeles de distancia (minimo) para mover la frase.
+			value=porcentaje para suavizar (delay) del movimiento. 0=inmediato / 100=sin.movimiento
+	-->
+	
+	<frases imagen="data/globo2.png" x="0" y="0" w="100" h="100" textx="12" texty="10" textw="72" texth="72" >
+
+		<frase> <font color="FFFFFFF" face="Times New Roman Bold" size="14"><b>Las películas de hoy en día son muy raras, te hacen pensar</b></font></frase>
+	</frases>
+	<!--
+		FRASES
+			imagen=imagen de fondo de la frase (bocadillo)
+			x,y=desplazamiento del fondo, respecto al punto de detección.
+			w,h=escalado de la imagen (en porcentaje) (respecto al tamaño original de la imagen)
+		FRASE(*)
+			permiten tags html: b, u, i, font:color-face-size
+	-->
+	
+	<frasesSeguras tecla="S" >
+		<frase>Segura 1</frase>
+		<frase>Segura 2</frase>
+	</frasesSeguras>
+	<!--
+		IDEM que FRASES
+		tecla=tecla para entrar/salir de modo frases seguras
+	-->
+	
+	<adornos>
+		<adorno imagen="data/bola.png" x="20" y="115" value="60" w="18" h="18" />
+		<adorno imagen="data/bola2.png" x="10" y="130" value="40" w="12" h="12" />
+	</adornos>
+	<!--
+		ADORNOS
+		ADORNO
+			imagen=ruta a imagen de adorno que flotará junto a la frase
+			x,y=desplazamiento, respecto al punto de detección.
+			value=suavizado (idem que en "suavizado")
+	-->
+	
+	<mosca imagen="data/moscaempty.png" />
+	<!--
+		MOSCA
+			imagen=imagen a mostrar por encima (overlay)
+	-->
+	
+	<!--
+		VIDEOS
+			tiempo=numero de segundos desde que se fué el ultimo individuo, antes de mostrar un video.
+		VIDEO
+			url=ruta al video (.flv / .f4v)
+	-->
+	
+	
+</config>

@@ -1,0 +1,15 @@
+.DS_Store
+Thumbs.db
+*.user
+*.suo
+*.swp
+*.tmp
+*.log
+bin/
+obj/
+Debug/
+x64/
+build/
+*.pdb
+Copia de */
+Backup_old/
